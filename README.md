@@ -24,7 +24,7 @@ You need [XAMPP](https://www.apachefriends.org), which is free. Then:
 1. Download the project into XAMPP's `htdocs` folder. **The folder has to be called `acme`:**
 
    ```sh
-   git clone https://github.com/dejesusbg/acme-voting.git acme
+   git clone https://github.com/dejesusbg/acme.git
    ```
 
 2. Open XAMPP, and start **Apache** and **MySQL**.
@@ -67,6 +67,6 @@ Then change `192.168.18.180` to your computer's address in `views/templates/mail
 ## Want to help?
 
 The screens are in `views`, what they do is in `controllers`, and the database is in `models` and `sql`. Saving passwords properly would be a great first
-change. [Open an issue](https://github.com/dejesusbg/acme-voting/issues) or send a pull request.
+change. [Open an issue](https://github.com/dejesusbg/acme/issues) or send a pull request.
 
 The look comes from [md3](https://github.com/dejesusbg/md3)
