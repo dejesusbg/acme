@@ -62,4 +62,4 @@ It's good for learning, or for a demo. Don't use it for a real election as it is
 The screens are in `views`, what they do is in `controllers`, and the database is in `models` and `sql`. Saving passwords properly would be a great first
 change. [Open an issue](https://github.com/dejesusbg/acme-voting/issues) or send a pull request.
 
-The look comes from [md3](https://github.com/dejesusbg/md3).
+The look comes from [md3](https://github.com/dejesusbg/md3) · [MIT license](LICENSE)
