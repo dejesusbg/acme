@@ -1,72 +1,65 @@
-# ACME Voting System
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="design/wordmark-dark.svg">
+    <img src="design/wordmark.svg" width="280" alt="acme">
+  </picture>
+</h1>
 
-A simple and effective voting system designed for educational institutions to conduct student government elections with transparency and security. It supports various user roles, including administrators, voters, and witnesses, ensuring a fair and auditable election process.
+<p align="center"><b>School elections, without paper.</b><br>Students vote on a computer, and the results count themselves.</p>
 
-## Installation
 
-Follow these steps to set up the ACME Voting System on your local machine.
+ACME runs the election of a school's student government, from the list of candidates to the final charts. It's in Spanish.
 
-### Prerequisites
+## Who does what
 
-- XAMPP (includes PHP 7.4 or higher, MySQL 5.7 or higher, and Apache for hosting the application locally)
+- **Students** choose a candidate for each position (*personero* and *contralor*), or vote blank.
+- **Jurors** check who each student is, and let them vote.
+- **Witnesses** watch that everything goes well.
+- **The admin** adds the students, grades, groups, tables and candidates.
 
-### Setup
+## Get ACME
 
-1. **Clone the repository:**
-   ```bash:disable-run
-   git clone https://github.com/dejesusbg/acme-voting.git
-   cd acme-voting
+You need [XAMPP](https://www.apachefriends.org), which is free. Then:
+
+1. Download the project into XAMPP's `htdocs` folder. **The folder has to be called `acme`:**
+
+   ```sh
+   git clone https://github.com/dejesusbg/acme-voting.git acme
    ```
 
-2. **Set up the database:**
-   - Start XAMPP and ensure MySQL is running.
-   - Create a new MySQL database using phpMyAdmin (accessible via XAMPP at `http://localhost/phpmyadmin`).
-   - Import the `acme.sql` file from the `sql/` directory to create the necessary tables and populate them with sample data.
+2. Open XAMPP, and start **Apache** and **MySQL**.
+3. Open [localhost/phpmyadmin](http://localhost/phpmyadmin), and create a database called `acme`.
+4. Choose it, go to **Import**, and pick the file `sql/acme.sql`. It comes with made-up students.
+5. Open [localhost/acme](http://localhost/acme).
 
-3. **Configure the application:**
-   - Open `config.json` and update the database connection settings:
-     ```json
-     {
-         "host": "localhost",
-         "username": "root",
-         "password": "",
-         "database": "your_database"
-     }
-     ```
-   - Note: The default MySQL credentials in XAMPP are `username: root` and `password: ""` (empty), unless changed.
+To sign in, use the email and password of anyone in the `usuario` table.
 
-4. **Adjust server settings (if necessary):**
-   - If you change the project folder name, update the following files:
-     - `.htaccess` (line #3): `RewriteBase /new_folder_name/`
-     - `index.php` (line #3): `<?php $name = 'new_folder_name'; ?>`
-   - If you change the database name, update `config.json` as described in step 3.
+## How to vote
 
-## Usage
+1. **The student goes to their table.**
+2. **A juror finds them** and clicks **Permitir**.
+3. **The student signs in, chooses, and clicks Votar.** They can only do it once.
+4. **Everyone sees the results** in charts.
 
-Once the installation is complete, start XAMPP, ensure Apache and MySQL services are running, and access the application by navigating to the project folder in your web browser (e.g., `http://localhost/acme-voting`).
+## Is it safe?
 
-### User Roles and Credentials
+It's good for learning, or for a demo. Don't use it for a real election as it is:
 
-The system comes with predefined user roles, each with specific permissions:
+- Votes are saved without the name of who voted. That part is right.
+- Passwords are saved as they were typed, so anyone with the database can read them.
+- The results can be seen before voting ends.
 
-- **Admin:** Manages the election process, users, and candidates.
-- **Voter:** Can cast a vote.
-- **Witness:** Monitors the voting process.
-- **Jury:** Validates votes.
+## Questions
 
-Sample credentials are available in the `usuario` table in the database.
+**Can I use another folder name?** Yes. Change it in `.htaccess` (`RewriteBase /acme/`) and in the first lines of `index.php` (`$name = 'acme'`).
 
-## Project Structure
+**Can I use another database name, or a password?** Yes, in `config.json`. XAMPP's user is `root`, with no password.
 
-The project follows a simplified MVC-like pattern:
+**Why do I get a blank page or an error?** Check that MySQL is running, and that the database is called the same as in `config.json`.
 
-- `base/`: Core database connection logic.
-- `controllers/`: Handles business logic and user interactions.
-- `libs/`: Contains helper libraries and utilities.
-- `models/`: Manages data and database operations.
-- `sql/`: Contains database schema and sample data.
-- `views/`: Includes all UI components and pages.
+## Want to help?
 
-## Contributing
+The screens are in `views`, what they do is in `controllers`, and the database is in `models` and `sql`. Saving passwords properly would be a great first
+change. [Open an issue](https://github.com/dejesusbg/acme-voting/issues) or send a pull request.
 
-Contributions are welcome! Please feel free to submit a pull request.
+The look comes from [md3](https://github.com/dejesusbg/md3).
