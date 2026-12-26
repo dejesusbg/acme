@@ -32,7 +32,10 @@ You need [XAMPP](https://www.apachefriends.org), which is free. Then:
 4. Choose it, go to **Import**, and pick the file `sql/acme.sql`. It comes with made-up students.
 5. Open [localhost/acme](http://localhost/acme).
 
-To sign in, use the email and password of anyone in the `usuario` table.
+Students, jurors and witnesses sign in with their email and password. You can find them in the `usuario` table.
+
+**To sign in as the admin,** open [localhost/acme/views/auth?auth=true&id=1](http://localhost/acme/views/auth?auth=true&id=1). The app is meant to email you that link, but the
+email password in the code is made up, so nothing arrives.
 
 ## How to vote
 
@@ -47,6 +50,7 @@ It's good for learning, or for a demo. Don't use it for a real election as it is
 
 - Votes are saved without the name of who voted. That part is right.
 - Passwords are saved as they were typed, so anyone with the database can read them.
+- The admin's link only has a number in it, so anyone who guesses it can get in.
 - The results can be seen before voting ends.
 
 ## Questions
@@ -54,6 +58,9 @@ It's good for learning, or for a demo. Don't use it for a real election as it is
 **Can I use another folder name?** Yes. Change it in `.htaccess` (`RewriteBase /acme/`) and in the first lines of `index.php` (`$name = 'acme'`).
 
 **Can I use another database name, or a password?** Yes, in `config.json`. XAMPP's user is `root`, with no password.
+
+**How do I make the emails work?** Put your own Gmail address and [app password](https://support.google.com/accounts/answer/185833) in `controllers/action/serv_mail.php`, and don't upload it.
+Then change `192.168.18.180` to your computer's address in `views/templates/mail_auth.php` and `mail_forgot.php`.
 
 **Why do I get a blank page or an error?** Check that MySQL is running, and that the database is called the same as in `config.json`.
 
